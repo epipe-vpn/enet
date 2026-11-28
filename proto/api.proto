@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package enet;
+
+option go_package = "github.com/epipe-vpn/enet/internal/api;api";
+
+message Envelope {
+  oneof payload {
+    Hello hello = 1;
+    Check check = 2;
+    CheckResult result = 3;
+  }
+}
+
+message Hello {
+  string app_version = 1;
+  string os = 2;
+  string arch = 3;
+}
+
+message Check {
+  string target = 1;
+  string id = 2;
+}
+
+message CheckResult {
+  string id = 1;
+  int64 duration_ms = 2;
+  string error = 3;
+}
