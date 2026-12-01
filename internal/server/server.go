@@ -19,6 +19,8 @@ import (
 const (
 	helloTimeout = 10 * time.Second
 	writeTimeout = 10 * time.Second
+	pingInterval = 10 * time.Second
+	pingTimeout  = 10 * time.Second
 )
 
 func probeAddr(r *http.Request, cloudflare bool) string {
@@ -89,11 +91,22 @@ func HandleProbe(reg *Registry, cloudflare bool) http.HandlerFunc {
 			}
 		}()
 
+		ticker := time.NewTicker(pingInterval)
+		defer ticker.Stop()
+
 		for {
 			select {
 			case err := <-errCh:
 				slog.Info(fmt.Sprintf("probe %s disconnected: %v", addr, err))
 				return
+			case <-ticker.C:
+				pingCtx, pingCancel := context.WithTimeout(ctx, pingTimeout)
+				err := c.Ping(pingCtx)
+				pingCancel()
+				if err != nil {
+					slog.Warn(fmt.Sprintf("ping probe %s: %v", addr, err))
+					return
+				}
 			case chk := <-info.Tasks:
 				out, err := proto.Marshal(&api.Envelope{
 					Payload: &api.Envelope_Check{Check: chk},

@@ -54,26 +54,6 @@ func main() {
 
 	slog.Info(fmt.Sprintf("connected to %s", *server))
 
-	go func() {
-		ticker := time.NewTicker(25 * time.Second)
-		defer ticker.Stop()
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case <-ticker.C:
-				pingCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
-				err := conn.Ping(pingCtx)
-				cancel()
-				if err != nil {
-					slog.Warn(fmt.Sprintf("ping failed: %v", err))
-					conn.CloseNow()
-					return
-				}
-			}
-		}
-	}()
-
 	sem := make(chan struct{}, *jobs)
 	var wg sync.WaitGroup
 	var writeMu sync.Mutex
