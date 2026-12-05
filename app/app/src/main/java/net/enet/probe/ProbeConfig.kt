@@ -2,7 +2,7 @@ package net.enet.probe
 
 /** Which IP family the probe may use when dialing the server. */
 enum class IpMode(val label: String) {
-    AUTO("Авто (IPv6)"),
+    AUTO("Авто"),
     V4("IPv4"),
     V6("IPv6"),
 }
