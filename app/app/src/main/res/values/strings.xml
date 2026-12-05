@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">ENET Probe</string>
+
+    <string name="channel_probe">Проба</string>
+    <string name="channel_probe_desc">Состояние подключения и статистика проверок</string>
+    <string name="channel_alerts">Служебные уведомления</string>
+    <string name="channel_alerts_desc">Автозапуск и прочие системные события</string>
+
+    <string name="notif_stats">Проверок: %1$d · ошибок: %2$d</string>
+    <string name="notif_stop">Стоп</string>
+
+    <string name="autostart_blocked_title">Проба не запущена</string>
+    <string name="autostart_blocked_text">Android заблокировал автозапуск в фоне. Откройте приложение и запустите пробу вручную.</string>
+</resources>

@@ -1,0 +1,21 @@
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+app/libs/*.aar
+app/libs/*-sources.jar
+keystore/
+.kotlin/
+
+# Signing material
+*.jks
+*.keystore
+keystore.properties
+
+# Build outputs
+*.apk
+*.aab
