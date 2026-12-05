@@ -5,7 +5,7 @@ Android-клиент пробы. Повторяет логику `cmd/probe`:
 - WebSocket `/{ws|wss}://host:port/probe`, авторизация `Authorization: Bearer <token>`;
 - бинарные кадры protobuf (`proto/api.proto`): `Hello` → `Check` → `CheckResult`;
 - keepalive-пинги отправляет сервер, клиент отвечает `pong` автоматически;
-- каждая проверка выполняется Go-ядром (xray-core) из корневого `mobile/` через gomobile;
+- каждая проверка выполняется Go-ядром (xray-core) из `internal/probe`, скомпилированным в AAR через gomobile;
 - автоматический реконнект с линейным backoff (2 с … 30 с);
 - постоянный foreground service (`specialUse`) с wake/wifi lock и автозапуском.
 
@@ -25,12 +25,12 @@ app/
       BootReceiver.kt          автозапуск
       GoCheck.kt               фасад над gomobile
   go/                          отдельный Go-модуль с одним пакетом bridge
-    bridge/probe.go            RunCheck → github.com/epipe-vpn/enet/mobile
+    bridge/probe.go            RunCheck → internal/probe
   scripts/build-aar.sh         Go → app/app/libs/probe.aar
 ```
 
 `go/go.mod` содержит `replace github.com/epipe-vpn/enet => ../..`, поэтому
-корневой модуль и `mobile/` не меняются — приложение только читает их.
+корневой модуль не меняется — приложение только читает его.
 
 ## Сборка
 
